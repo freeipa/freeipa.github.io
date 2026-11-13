@@ -18,7 +18,7 @@
 # -- Project information -----------------------------------------------------
 
 project = "FreeIPA"
-copyright = "2023, FreeIPA Team"
+copyright = "2026, FreeIPA Team"
 author = "FreeIPA Team"
 
 
@@ -30,9 +30,6 @@ author = "FreeIPA Team"
 extensions = ["myst_parser"]
 
 source_suffix = [".rst", ".md"]
-
-# Add any paths that contain templates here, relative to this directory.
-templates_path = ["_templates"]
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
@@ -48,8 +45,14 @@ exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 html_theme = "sphinx_book_theme"
 # html_theme_path = ["themes"]
 
-html_sidebars = {
-    "**": ["logo.html", "search-button-field.html", "custom_nav.html"]
+# Use the theme's default sidebar: local logo, search, and toctree navigation.
+html_theme_options = {
+    "repository_url": "https://github.com/freeipa/freeipa.github.io",
+    "repository_branch": "main",
+    "path_to_docs": "src",
+    "use_repository_button": True,
+    "use_edit_page_button": True,
+    "show_navbar_depth": 1,
 }
 
 # Add any paths that contain custom static files (such as style sheets) here,

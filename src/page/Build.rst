@@ -41,7 +41,7 @@ installed in the directory ``install/freeipa-webui``.
 To ensure the specfile is up to date with webui dependencies, it's usually
 good idea to run the following command from the install/webui directory:
 
-::
+.. code-block:: console
 
     $ ./fix-spec.sh -i
 
@@ -51,13 +51,15 @@ In order to get more familiar with git submodule concepts, you can read
 You can clone the FreeIPA repository and its submodules using the following
 command:
 
-``$ git clone --recurse-submodules https://codeberg.org/freeipa/freeipa.git``
+.. code-block:: console
+
+    $ git clone --recurse-submodules https://codeberg.org/freeipa/freeipa.git
 
 Next, we will install all packages needed to build FreeIPA as they do
 not have to be installed on your system. You can install them easily by
 following instructions:
 
-::
+.. code-block:: console
 
     $ cd freeipa
     $ cp freeipa.spec.in freeipa-builddep.spec # this is workaround for yum-builddep: file name has to end with ".spec"
@@ -65,7 +67,7 @@ following instructions:
 
 or with dnf (and builddep plugin from ``dnf-plugins-core``:
 
-::
+.. code-block:: console
 
     $ sudo dnf install rpm-build
     $ sudo dnf builddep -D "with_wheels 1" -D "with_lint 1" --spec \
@@ -84,26 +86,32 @@ are:
 
 To use the repo run (requires **dnf-plugins-core** package installed):
 
-``$ sudo dnf copr enable @freeipa/freeipa-master``
+.. code-block:: console
+
+    $ sudo dnf copr enable @freeipa/freeipa-master
 
 When all packages required for the build are installed, you can start
 building FreeIPA. The result will be a tarball with sources, SRPM and
 RPMs that can be installed on a system:
 
-::
+.. code-block:: console
 
     $ ./makerpms.sh
     $ sudo yum localinstall dist/rpms/*.rpm
 
 or with dnf
 
-``$ sudo dnf install dist/rpms/*.rpm``
+.. code-block:: console
+
+    $ sudo dnf install dist/rpms/*.rpm
 
 Sometimes the build can fail because of garbage from branch switching or
 previous builds. To avoid that, clean the git repository, but make sure
 that all your changes are committed.
 
-``$ git clean -dfx``
+.. code-block:: console
+
+    $ git clean -dfx
 
 
 

@@ -11,8 +11,8 @@ tested extensively.
 The spec files within this repo are similar but not the same as in the
 Fedora or RHEL repo.
 
-Details about build system can be found in the `V4/Build system
-refactoring <V4/Build_system_refactoring>`__ design page.
+Details about build system can be found in the
+:doc:`V4/Build system refactoring </page/V4/Build_system_refactoring>` design page.
 
 
 

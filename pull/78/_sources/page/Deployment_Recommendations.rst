@@ -24,7 +24,7 @@ FreeIPA should always have own primary domain, e.g. ``example.com`` or
 ``ipa.example.com`` which should not be shared with other
 :doc:`Kerberos </page/Kerberos>` based identity management system as otherwise
 there will be collisions on Kerberos system level. For example, if both
-FreeIPA and Active Directory use the same domain, :term:`trusts <trust>`
+FreeIPA and Active Directory use the same domain, :doc:`trusts </page/Trusts>`
 will be never possible, as well as automatic client server discovery via
 :doc:`DNS </page/DNS>` SRV records.
 
@@ -87,7 +87,7 @@ service or an external name service. A FreeIPA domain delegated to the
 integrated :doc:`DNS </page/DNS>` service is a recommended approach.
 
 When using external name server, identity management functionality or
-:term:`trusts <trust>` will be possible, however the configuration will be
+:doc:`trusts </page/Trusts>` will be possible, however the configuration will be
 much more difficult and error prone. Full list of benefits of using the
 integrated DNS service can be found in :ref:`dns-integration-benefits`.
 
@@ -226,9 +226,9 @@ Please refer to :doc:`Backup and Restore </page/Backup_and_Restore>`.
 Active Directory Integration
 ----------------------------
 
-In order to be able to configure :term:`trusts <trust>`, :doc:`DNS </page/DNS>`
+In order to be able to configure :doc:`trusts </page/Trusts>`, :doc:`DNS </page/DNS>`
 needs to be configured properly, FreeIPA must have an own primary DNS
-domain matching its :doc:`Kerberos </page/Kerberos>` :term:`realm` name. DNS domain and
+domain matching its :doc:`Kerberos </page/Kerberos>` realm name. DNS domain and
 realm have to be different from Active Directory DNS domain.
 
 Another important requirement is IPv6 stack. Recommended way for

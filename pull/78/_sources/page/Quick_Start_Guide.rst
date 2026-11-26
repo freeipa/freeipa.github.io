@@ -175,7 +175,7 @@ To authenticate as the *admin*, just run:
 
 You will be prompted for the password. Use the password that you
 specified during the configuration step for the admin user. As a result
-of this operation you acquire a Kerberos ticket for your :term:`principal`
+of this operation you acquire a Kerberos ticket for your principal
 (see :doc:`/page/Kerberos`).
 
 

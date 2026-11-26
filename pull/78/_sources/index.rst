@@ -4,7 +4,7 @@ FreeIPA - Identity, Policy, Audit
 Identity
 --------
 
-Manage Linux users and :doc:`client hosts </page/Client>` in your :term:`realm` from
+Manage Linux users and :doc:`client hosts </page/Client>` in your realm from
 :doc:`one central location </page/Directory_Server>` with CLI, :doc:`Web UI </page/Web_UI>` or
 RPC access. Enable :doc:`Single Sign On </page/Kerberos>` authentication for all
 your systems, services and applications.
@@ -101,7 +101,6 @@ Read more on the page :doc:`Demo </page/Demo>`.
    /About
    /page/Documentation
    /page/Troubleshooting
-   /glossary
    /Downloads
    /Contribute
    /release-notes/index

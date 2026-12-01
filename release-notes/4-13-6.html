@@ -49,7 +49,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="FreeIPA 4.13.5" href="4-13-5.html" />
-    <link rel="prev" title="FreeIPA - Identity, Policy, Audit" href="../index.html" />
+    <link rel="prev" title="FreeIPA 4.13.7" href="4-13-7.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -404,99 +404,6 @@ service to the IPA web UI and API. This is the same underlying defect
 class as CVE-2026-73197, CVE-2026-73198, and CVE-2026-86593, which
 capped read_input() at other call sites in the same file; these two call
 sites were not covered by those fixes.</p>
-<p><strong>CVE-2026-108122</strong> ipa: freeipa: predictable all-zero NT hash accepted
-for Samba pass-the-hash authentication when NTHash generation is
-disabled (2548605)</p>
-<p>When NT hash generation is disabled for an Identity Management (IdM)
-server (for example, by removing the AllowNThash option via
-<code class="docutils literal notranslate"><span class="pre">ipa</span> <span class="pre">config-mod</span></code>), the next password change for an affected account
-causes the <code class="docutils literal notranslate"><span class="pre">ipaNTHash</span></code> LDAP attribute to be written as sixteen zero
-bytes instead of being left unset. FreeIPA’s Samba password database
-backend (<code class="docutils literal notranslate"><span class="pre">ipa_sam.c</span></code>) validates only the length of this stored value
-before accepting it as the account’s live NT password hash, and does not
-detect or reject the all-zero value. Because Samba supports NTLM
-pass-the-hash authentication, a remote, unauthenticated attacker who
-knows the name of an affected account (including the built-in <code class="docutils literal notranslate"><span class="pre">admin</span></code>
-account) can authenticate as that account using the publicly-known
-all-zero hash, without needing a valid password. On servers configured
-with Active Directory (AD) trust support, this allows an attacker to
-impersonate privileged accounts and to query, delete, or create AD trust
-relationships, resulting in authentication bypass, denial of service,
-and potential compromise of trust integrity.</p>
-<p><strong>CVE-2026-115423</strong> ipa: freeipa: unrestricted secret-attribute SEARCH
-grant permits authenticated value reconstruction (2558787)</p>
-<p>An ACI intended for password and Kerberos-key presence indicators grants
-ordinary authenticated users unrestricted SEARCH rights on userPassword
-and krbPrincipalKey. Explicit ordering predicates can expose stored
-values without VLV. This grant does not independently disclose krbMKey
-or establish administrator impersonation.</p>
-<p><strong>CVE-2026-109159</strong> ipa: freeipa: targattrfilters restriction on service
-creation does not prevent unconstrained-delegation principals from
-working regardless of directory location (2549571)</p>
-<p>When a directory principal is granted the right to add new entries
-anywhere in the LDAP tree, it can create a service account configured
-for unconstrained Kerberos delegation. The krbPrincipalName associated
-with such a service remains active for authentication regardless of
-where in the directory the entry was created, which limits the
-effectiveness of targattrfilters-based restrictions intended to confine
-this capability to specific directory locations. An attacker able to
-intercept another user’s authentication to the resulting rogue service
-can harvest that user’s Kerberos ticket-granting ticket (TGT),
-potentially leading to full impersonation of that user, including
-privileged accounts, within the FreeIPA domain.</p>
-<p><strong>CVE-2026-90958</strong> ipa: freeipa: SMB/NTLM authentication bypasses
-account lockout (krbLoginFailedCount not incremented) (2549570)</p>
-<p>When FreeIPA’s AD-trust/SMB support is enabled, Samba’s SMB/NTLM
-authentication path does not interact with the account-lockout
-enforcement that governs Kerberos authentication. Failed SMB/NTLM login
-attempts do not increment the user’s failed-login counter, so the
-configured account-lockout policy does not apply to that authentication
-path. This allows unlimited online password-guessing attacks against
-SMB-exposed accounts, including administrative accounts, without
-triggering lockout.</p>
-<p><strong>CVE-2026-107934</strong> ipa: freeipa: krbPrincipalMatch uniqueness bypass
-via whitespace-padded Kerberos principal names (incomplete fix of
-CVE-2025-4404 / CVE-2025-7493) (2539966)</p>
-<p>The krbPrincipalMatch matching-rule plugin
-(daemons/ipa-slapi-plugins/ipa-krbprinc-mr/ipa_krbprinc_mr.c,
-normalize_krbprinc()) does not perform RFC 4517 insignificant-space
-normalization. It normalizes candidate principal names purely via
-krb5_parse_name/krb5_unparse_name (+ optional tolower), under which
-whitespace is significant. This lets an attacker who controls a service
-principal (e.g. an enrolled host managing a principal via managedby, the
-same prerequisite as CVE-2025-4404/CVE-2025-7493) set krbCanonicalName,
-krbPrincipalName, or ipaKrbPrincipalAlias to a whitespace-padded variant
-of a protected name (e.g. “<a class="reference external" href="mailto:admin&#37;&#52;&#48;REALM">admin<span>&#64;</span>REALM</a>” with a trailing space). The
-389-ds attribute-uniqueness enforcement introduced by the
-CVE-2025-4404/CVE-2025-7493 fixes sees a different name and allows the
-write, while the KDC’s TGS lookup filter (caseIgnoreIA5Match), the
-native caseExactIA5Match on the attribute, and the 389-ds SASL-to-DN
-identity map all treat the whitespace as insignificant (RFC 4517) and
-resolve the padded name back to the real privileged principal,
-re-opening the host-to-domain-admin escalation. This is a distinct
-normalization gap from CVE-2026-13097 (missing &#64;REALM suffix, same
-underlying mechanism).</p>
-<p><strong>CVE-2026-102498</strong> ipa: freeipa: anonymous VLV proxy ACI and delegated
-cn=config Add permission allow unauthenticated LDAP client to assume the
-admin identity (2541356)</p>
-<p>The VLV feature entry
-(oid=2.16.840.1.113730.3.4.9,cn=features,cn=config) ships an ACI
-granting the <code class="docutils literal notranslate"><span class="pre">proxy</span></code> right to <code class="docutils literal notranslate"><span class="pre">ldap:///anyone</span></code>
-(install/updates/80-schema_compat.update, unchanged since 2010).
-389-ds-base’s ACL engine ignores targetattr scoping for the PROXY right
-and checks proxy authorization against the original bind identity rather
-than the proxied target identity, so an anonymous LDAP client can send a
-critical RFC 4370 v2 proxied-authorization control naming uid=admin and
-have operations against the ACI’s subtree authorized as admin. FreeIPA’s
-delegated <code class="docutils literal notranslate"><span class="pre">permission:Add</span> <span class="pre">Configuration</span> <span class="pre">Sub-Entries</span></code> ACI (held by
-Replication Administrators, of which admin is a default member) then
-lets the assumed-admin identity add an arbitrary entry as a child of the
-VLV feature entry, still inside the first ACI’s scope. 389-ds-base’s
-startup plugin loader scans the entire cn=config subtree while its
-check_plugin_path safety guard only covers cn=plugins,cn=config, so the
-planted entry loads as native code on the next ordinary Directory Server
-restart, escalating this to full unauthenticated FreeIPA administrator
-compromise.</p>
 </section>
 <section id="enhancements">
 <h3>Enhancements<a class="headerlink" href="#enhancements" title="Link to this heading">#</a></h3>
@@ -768,12 +675,12 @@ test_proxycommand_invalid_shell
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../index.html"
+       href="4-13-7.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">FreeIPA - Identity, Policy, Audit</p>
+        <p class="prev-next-title">FreeIPA 4.13.7</p>
       </div>
     </a>
     <a class="right-next"

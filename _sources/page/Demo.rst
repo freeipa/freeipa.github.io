@@ -1,6 +1,10 @@
 Demo
 ====
 
+.. note:: The public demo will be **down for the holidays from Dec 24 to
+   Jan 2**. The instance is rebuilt automatically and will be back on
+   January 2.
+
 Installing FreeIPA server on supported platforms is a matter of couple
 minutes, especially when following `Quick Start
 Guide <Quick_Start_Guide>`__. However, for people eager to just try the
@@ -13,11 +17,11 @@ FreeIPA server!
 Infrastructure
 ==============
 
-The FreeIPA server is running on a `Red Hat's
-OpenStack <http://www.redhat.com/openstack/>`__ instance, on the latest
-stable `Fedora <http://fedoraproject.org/>`__. The server controls a
-`DNS <DNS>`__ domain named ``demo1.freeipa.org`` and the correspondiong
-`Kerberos <Kerberos>`__ realm ``DEMO1.FREEIPA.ORG``. the server itself
+The FreeIPA server is running on an `AWS <https://aws.amazon.com/>`__
+EC2 instance, on the latest stable `Fedora <http://fedoraproject.org/>`__.
+The server controls a
+`DNS <DNS>`__ domain named ``demo1.freeipa.org`` and the corresponding
+`Kerberos <Kerberos>`__ realm ``DEMO1.FREEIPA.ORG``. The server itself
 is named
 
 `ipa.demo1.freeipa.org <https://ipa.demo1.freeipa.org>`__
@@ -81,7 +85,7 @@ easy steps:
 
 ::
 
-   # yum install freeipa-client
+   # dnf install freeipa-client
 
 
 
